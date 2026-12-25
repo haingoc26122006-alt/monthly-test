@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Practice Test (Questions 7–40) - Ms Ngoc Hai FTU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --correct-color: #00D26A;
+            --correct-shadow: #00A352;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #D63031;
+            --selected-color: #6C5CE7;
+            --selected-shadow: #4834D4;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-color: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675, #6C5CE7);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            position: relative;
+            padding: 18px 10px;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><text x="15" y="35" font-size="22" opacity="0.32">⭐</text><text x="75" y="25" font-size="24" opacity="0.32">🌸</text><text x="95" y="85" font-size="20" opacity="0.32">🍓</text><text x="25" y="95" font-size="24" opacity="0.32">🐱</text><text x="60" y="60" font-size="22" opacity="0.32">☁️</text></svg>');
+            background-repeat: repeat;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 880px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 18px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border: 3px solid #FFF;
+        }
+
+        h1 {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #6C5CE7;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .teacher-tag {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #D63031;
+            background: #FFEAA7;
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 10px;
+            border: 2px solid #FDCB6E;
+            margin-top: 4px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFF;
+            padding: 11px 18px;
+            border-radius: 18px;
+            box-shadow: 0 5px 0px #DFE6E9;
+            font-weight: 800;
+            font-size: 0.92rem;
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            margin: 0 14px;
+            background: #DFE6E9;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00C9A7, #00D26A);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .filter-bar {
+            display: none;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar.active { display: flex; }
+
+        .filter-btn {
+            background: #FFF;
+            border: 3px solid #CBD5E1;
+            border-bottom: 5px solid #94A3B8;
+            border-radius: 14px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #6C5CE7;
+            border-color: #6C5CE7;
+            border-bottom-color: #4834D4;
+            color: #FFF;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid #FFF;
+            transition: transform 0.2s, opacity 0.3s;
+        }
+
+        .question-card.hidden { display: none; }
+
+        .card-header-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+        .question-number {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #0984E3;
+            background: #E1F5FE;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .type-tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: #EDE9FE;
+            color: #5B21B6;
+        }
+
+        .status-badge {
+            display: none;
+            font-size: 0.82rem;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-badge.correct { display: inline-block; background: #D1FAE5; color: #059669; }
+        .status-badge.wrong { display: inline-block; background: #FEE2E2; color: #DC2626; }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2D3436;
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+
+        .sign-box {
+            margin: 10px auto 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sale-notice {
+            background: linear-gradient(135deg, #FFEAA7 0%, #FDCB6E 100%);
+            border: 4px solid #E17055;
+            border-radius: 16px;
+            padding: 14px 26px;
+            text-align: center;
+            box-shadow: 0 6px 0 #D63031;
+            max-width: 280px;
+        }
+
+        .sale-notice .label { font-size: 1.3rem; font-weight: 900; color: #2D3436; }
+        .sale-notice .offer { font-size: 1.05rem; font-weight: 900; color: #D63031; background: #FFF; padding: 3px 10px; border-radius: 10px; margin-top: 6px; display: inline-block; }
+
+        .road-sign {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            border: 11px solid #E53935;
+            background: #FFFFFF;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+
+        .road-sign::after {
+            content: "";
+            position: absolute;
+            width: 96px;
+            height: 10px;
+            background: #E53935;
+            transform: rotate(-45deg);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #FFFFFF;
+            border: 3px solid #E2E8F0;
+            border-bottom: 6px solid #CBD5E1;
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #475569;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            outline: none;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not(.locked) {
+            transform: scale(1.015) translateY(-2px);
+            border-color: #C7D2FE;
+            background: #F5F3FF;
+        }
+
+        .option-prefix {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #F1F5F9;
+            color: #64748B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected {
+            background-color: var(--selected-color) !important;
+            border-color: var(--selected-color) !important;
+            border-bottom-color: var(--selected-shadow) !important;
+            color: #FFFFFF !important;
+        }
+
+        .option-btn.selected .option-prefix { background: rgba(255,255,255,0.3); color: #FFF; }
+
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            border-color: var(--correct-color) !important;
+            border-bottom-color: var(--correct-shadow) !important;
+            color: #FFFFFF !important;
+        }
+
+        .option-btn.correct .option-prefix { background: rgba(255,255,255,0.3); color: #FFF; }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            border-color: var(--wrong-color) !important;
+            border-bottom-color: var(--wrong-shadow) !important;
+            color: #FFFFFF !important;
+        }
+
+        .option-btn.wrong .option-prefix { background: rgba(255,255,255,0.3); color: #FFF; }
+
+        .explanation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            background: #F0FDF4;
+            border: 2px dashed #00C9A7;
+            border-radius: 16px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .explanation-box.active { display: block; }
+
+        .explanation-title {
+            font-size: 0.96rem;
+            font-weight: 900;
+            color: #059669;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #A7F3D0;
+            padding-bottom: 4px;
+        }
+
+        .exp-section { margin-bottom: 6px; font-size: 0.9rem; line-height: 1.5; }
+        .exp-options-list { list-style: none; margin: 4px 0; padding-left: 6px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake-card { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .submit-btn-container { text-align: center; margin: 10px 0 30px; }
+        .submit-btn {
+            background: linear-gradient(180deg, #FF7675 0%, #D63031 100%);
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 900;
+            padding: 14px 34px;
+            border: none;
+            border-radius: 22px;
+            box-shadow: 0 7px 0 #B22222, 0 10px 18px rgba(0,0,0,0.2);
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            background: #FFF;
+            border-radius: 26px;
+            padding: 28px 18px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            border: 6px solid #FDCB6E;
+        }
+
+        .modal-icon { font-size: 3.2rem; }
+        .modal-title { font-size: 1.3rem; font-weight: 900; color: #6C5CE7; margin: 6px 0; }
+        .score-display { font-size: 2.5rem; font-weight: 900; color: #00C9A7; margin: 8px 0; }
+        .feedback-text { font-size: 0.96rem; font-weight: 700; color: #2D3436; margin-bottom: 18px; }
+        .modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .modal-btn { border: none; padding: 10px 18px; font-size: 0.9rem; font-weight: 800; border-radius: 14px; cursor: pointer; }
+        .btn-view-all { background: #00C9A7; color: #FFF; }
+        .btn-view-wrong { background: #FF7675; color: #FFF; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>English Practice Test (Questions 7–40)</h1>
+            <div class="teacher-tag">Giáo viên tạo: Ms Ngoc Hai FTU</div>
+        </header>
+
+        <div class="stats-bar">
+            <span id="statsLabel">📝 Tiến độ làm bài</span>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <span id="progressText">0/34</span>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" id="btnFilterAll" onclick="filterQuestionsResult('all')">👁️ Xem tất cả (<span id="totalVisibleCount">34</span>)</button>
+            <button class="filter-btn" id="btnFilterWrong" onclick="filterQuestionsResult('wrong')">❌ Chỉ xem câu làm sai (<span id="wrongCount">0</span>)</button>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="submit-btn-container" id="submitContainer">
+            <button class="submit-btn" id="submitBtn">🎉 Nộp Bài &amp; Chấm Điểm</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-card">
+            <div class="modal-icon" id="modalIcon">🏆</div>
+            <div class="modal-title">Hoàn thành bài kiểm tra!</div>
+            <div class="score-display" id="scoreDisplay">0/34</div>
+            <div class="feedback-text" id="feedbackText">Tuyệt vời!</div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-view-wrong" onclick="reviewWrongAnswers()">🔍 Xem câu làm sai</button>
+                <button class="modal-btn btn-view-all" onclick="reviewAllAnswers()">📖 Xem toàn bộ lời giải</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playSound(type) {
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+                } else {
+                    const now = audioCtx.currentTime;
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.setValueAtTime(240, now + 0.12);
+                    osc.frequency.setValueAtTime(190, now + 0.24);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(); osc.stop(now + 0.4);
+                }
+            } catch (e) {}
+        }
+
+        const rawQuestions = [
+    {
+        "origNum": 7,
+        "type": "phonetics",
+        "typeLabel": "Phát âm (Stress/Pronunciation)",
+        "q": "Choose the word whose underlined part differs from the other three in pronunciation: (Question 7)",
+        "options": [
+            "mu<u>s</u>ician",
+            "gallery",
+            "fe<u>s</u>tival",
+            "excellent"
+        ],
+        "answer": "mu<u>s</u>ician",
+        "exp": {
+            "translations": [
+                "A. mu<u>s</u>ician /mjuːˈzɪʃn/ (n): nhạc sĩ — âm gạch chân phát âm là /ʃ/ (hoặc /z/ tùy hệ)",
+                "B. gallery /ˈɡæləri/ (n): phòng trưng bày nghệ thuật",
+                "C. fe<u>s</u>tival /ˈfestɪvl/ (n): lễ hội",
+                "D. excellent /ˈekslənt/ (adj): xuất sắc, tuyệt vời"
+            ],
+            "sentenceTrans": "Chọn từ có phần phát âm/trọng âm khác biệt so với ba từ còn lại.",
+            "whyCorrect": "Xét cả trọng âm lẫn phát âm: 'musician' có trọng âm rơi vào âm tiết thứ 2 (/mjuːˈzɪʃn/), trong khi 'gallery', 'festival' và 'excellent' đều có trọng âm rơi vào âm tiết thứ 1.",
+            "whyWrong": "Ba từ B, C, D đều nhấn trọng âm âm tiết thứ nhất (/ˈɡæləri/, /ˈfestɪvl/, /ˈekslənt/)."
+        }
+    },
+    {
+        "origNum": 8,
+        "type": "phonetics",
+        "typeLabel": "Phát âm (Stress/Pronunciation)",
+        "q": "Choose the word whose underlined part differs from the other three in pronunciation: (Question 8)",
+        "options": [
+            "dirty",
+            "rela<u>x</u>ed",
+            "tortoise",
+            "moody"
+        ],
+        "answer": "rela<u>x</u>ed",
+        "exp": {
+            "translations": [
+                "A. dirty /ˈdɜːti/ (adj): bẩn, dơ — trọng âm âm 1",
+                "B. rela<u>x</u>ed /rɪˈlækst/ (adj): thư giãn, thoải mái — trọng âm âm 2",
+                "C. tortoise /ˈtɔːtəs/ (n): con rùa cạn — trọng âm âm 1",
+                "D. moody /ˈmuːdi/ (adj): tâm trạng thất thường — trọng âm âm 1"
+            ],
+            "sentenceTrans": "Chọn từ có trọng âm/phát âm khác biệt so với ba từ còn lại.",
+            "whyCorrect": "'Relaxed' có trọng âm rơi vào âm tiết thứ 2 (/rɪˈlækst/), khác với ba từ còn lại đều nhấn trọng âm âm tiết thứ 1.",
+            "whyWrong": "A, C và D đều là từ 2 âm tiết nhấn trọng âm ở âm tiết đầu tiên."
+        }
+    },
+    {
+        "origNum": 9,
+        "type": "mcq",
+        "typeLabel": "Trắc nghiệm ABCD",
+        "q": "We ______ two community projects last summer.",
+        "options": [
+            "are organising",
+            "organise",
+            "organises",
+            "organised"
+        ],
+        "answer": "organised",
+        "exp": {
+            "translations": [
+                "A. are organising (hiện tại tiếp diễn): đang tổ chức",
+                "B. organise (hiện tại đơn): tổ chức (dùng cho chủ ngữ số nhiều)",
+                "C. organises (hiện tại đơn): tổ chức (dùng cho chủ ngữ số ít)",
+                "D. organised (quá khứ đơn): đã tổ chức"
+            ],
+            "sentenceTrans": "Chúng tôi đã tổ chức hai dự án cộng đồng vào mùa hè năm ngoái.",
+            "whyCorrect": "Trong câu có dấu hiệu thời gian 'last summer' (mùa hè năm ngoái) nên bắt buộc chia động từ ở thì quá khứ đơn -> 'organised'.",
+            "whyWrong": "A là thì hiện tại tiếp diễn; B và C là thì hiện tại đơn, đều không khớp với mốc thời gian quá khứ 'last summer'."
+        }
+    },
+    {
+        "origNum": 10,
+        "type": "mcq",
+        "typeLabel": "Trắc nghiệm ABCD",
+        "q": "This is my favourite ______. It helps me take nice photos.",
+        "options": [
+            "musical instrument",
+            "camera",
+            "paintbrush",
+            "sculpture"
+        ],
+        "answer": "camera",
+        "exp": {
+            "translations": [
+                "A. musical instrument (n phr): nhạc cụ",
+                "B. camera (n): máy ảnh",
+                "C. paintbrush (n): cọ vẽ",
+                "D. sculpture (n): tác phẩm điêu khắc"
+            ],
+            "sentenceTrans": "Đây là chiếc máy ảnh yêu thích của tôi. Nó giúp tôi chụp được những bức ảnh đẹp.",
+            "whyCorrect": "Dựa vào cụm 'take nice photos' (chụp những bức ảnh đẹp), đồ vật tương ứng chính là 'camera' (máy ảnh).",
+            "whyWrong": "Nhạc cụ dùng để chơi nhạc, cọ vẽ dùng để tô vẽ, tác phẩm điêu khắc dùng để trưng bày."
+        }
+    },
+    {
+        "origNum": 11,
+        "type": "mcq",
+        "typeLabel": "Trắc nghiệm ABCD",
+        "q": "A guitar is not ______ expensive as a piano.",
+        "options": [
+            "as",
+            "like",
+            "different",
+            "same"
+        ],
+        "answer": "as",
+        "exp": {
+            "translations": [
+                "A. as: bằng, như (dùng trong so sánh bằng/không bằng: not as + adj + as)",
+                "B. like: giống như (không đi với cấu trúc adj + as)",
+                "C. different: khác nhau (đi với 'from')",
+                "D. same: giống nhau (đi với 'the same ... as')"
+            ],
+            "sentenceTrans": "Một cây đàn ghi-ta không đắt bằng một cây đàn piano.",
+            "whyCorrect": "Cấu trúc so sánh không bằng với tính từ: 'S1 + be + not + as + adj + as + S2' -> chọn 'as'.",
+            "whyWrong": "'Like', 'different' (đi với from) và 'same' (phải có 'the same') không đúng cấu trúc với tính từ 'expensive'."
+        }
+    },
+    {
+        "origNum": 12,
+        "type": "mcq",
+        "typeLabel": "Trắc nghiệm ABCD",
+        "q": "Jolie doesn’t eat ______ chocolate because she doesn’t like sweet things.",
+        "options": [
+            "a",
+            "some",
+            "any",
+            "many"
+        ],
+        "answer": "any",
+        "exp": {
+            "translations": [
+                "A. a: một (chỉ dùng với danh từ đếm được số ít)",
+                "B. some: một vài/một ít (chủ yếu dùng trong câu khẳng định)",
+                "C. any: bất kỳ chút nào (dùng trong câu phủ định và nghi vấn với danh từ không đếm được hoặc đếm được số nhiều)",
+                "D. many: nhiều (chỉ dùng với danh từ đếm được số nhiều)"
+            ],
+            "sentenceTrans": "Jolie không ăn bất kỳ chút sô-cô-la nào vì cô ấy không thích đồ ngọt.",
+            "whyCorrect": "Câu mang nghĩa phủ định ('doesn’t eat') và 'chocolate' là danh từ không đếm được, nên bắt buộc dùng 'any'.",
+            "whyWrong": "'A' và 'many' không dùng cho danh từ không đếm được 'chocolate'; 'some' không dùng trong câu phủ định thông thường."
+        }
+    },
+    {
+        "origNum": 13,
+        "type": "mcq",
+        "typeLabel": "Trắc nghiệm ABCD",
+        "q": "John and Sam are talking about their preferences.<br>John: “Which do you prefer, painting pictures or taking photos?”<br>Sam: “______.”",
+        "options": [
+            "No, thank you.",
+            "I’m good at it.",
+            "Yes, please!",
+            "I like painting pictures better."
+        ],
+        "answer": "I like painting pictures better.",
+        "exp": {
+            "translations": [
+                "A. No, thank you.: Không, cảm ơn (dùng để từ chối lời mời)",
+                "B. I’m good at it.: Tôi giỏi việc đó (không trả lời trực tiếp câu hỏi lựa chọn 'A or B')",
+                "C. Yes, please!: Vâng, làm ơn (dùng để nhận lời mời)",
+                "D. I like painting pictures better.: Tôi thích vẽ tranh hơn."
+            ],
+            "sentenceTrans": "John: “Bạn thích cái nào hơn, vẽ tranh hay chụp ảnh?” — Sam: “Tôi thích vẽ tranh hơn.”",
+            "whyCorrect": "Câu hỏi bắt đầu bằng 'Which do you prefer, A or B?' yêu cầu người nghe chọn một trong hai sở thích, nên đáp án D hoàn toàn phù hợp.",
+            "whyWrong": "A và C dùng đáp lại lời mời; B không rõ là chọn 'painting pictures' hay 'taking photos'."
+        }
+    },
+    {
+        "origNum": 14,
+        "type": "mcq",
+        "typeLabel": "Trắc nghiệm ABCD",
+        "q": "The school year usually begins ______ September 5ᵗʰ every year.",
+        "options": [
+            "on",
+            "in",
+            "at",
+            "of"
+        ],
+        "answer": "on",
+        "exp": {
+            "translations": [
+                "A. on: dùng trước ngày cụ thể, ngày tháng năm đầy đủ (September 5th)",
+                "B. in: dùng trước tháng, năm, mùa, buổi trong ngày",
+                "C. at: dùng trước giờ cụ thể, dịp lễ",
+                "D. of: của (không dùng chỉ thời gian như vậy)"
+            ],
+            "sentenceTrans": "Năm học thường bắt đầu vào ngày 5 tháng 9 hàng năm.",
+            "whyCorrect": "Trước một ngày cụ thể trong tháng ('September 5th'), giới từ chính xác phải là 'on'.",
+            "whyWrong": "'In' chỉ dùng khi có tháng không kèm ngày (in September); 'at' dùng cho giờ; 'of' sai nghĩa."
+        }
+    },
+    {
+        "origNum": 15,
+        "type": "phonetics",
+        "typeLabel": "Phát âm (Pronunciation)",
+        "q": "Mark the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation: (Question 15)",
+        "options": [
+            "offer<u>ed</u>",
+            "need<u>ed</u>",
+            "talent<u>ed</u>",
+            "want<u>ed</u>"
+        ],
+        "answer": "offer<u>ed</u>",
+        "exp": {
+            "translations": [
+                "A. offer<u>ed</u> /ˈɒfəd/ (v): đề nghị, cung cấp — đuôi -ed phát âm là /d/",
+                "B. need<u>ed</u> /ˈniːdɪd/ (v): cần — đuôi -ed phát âm là /ɪd/",
+                "C. talent<u>ed</u> /ˈtæləntɪd/ (adj): tài năng — đuôi -ed phát âm là /ɪd/",
+                "D. want<u>ed</u> /ˈwɒntɪd/ (v): muốn — đuôi -ed phát âm là /ɪd/"
+            ],
+            "sentenceTrans": "Chọn từ có phần đuôi -ed được phát âm khác với ba từ còn lại.",
+            "whyCorrect": "Đuôi '-ed' sau âm /t/ và /d/ (needed, talented, wanted) phát âm là /ɪd/. Riêng 'offered' tận cùng bằng âm /r/ (hữu thanh) nên phát âm là /d/.",
+            "whyWrong": "B, C và D đều tận cùng bằng chữ t/d nên cùng phát âm đuôi là /ɪd/."
+        }
+    },
+    {
+        "origNum": 16,
+        "type": "phonetics",
+        "typeLabel": "Phát âm (Pronunciation)",
+        "q": "Mark the letter A, B, C or D to indicate the word whose underlined part differs from the other three in pronunciation: (Question 16)",
+        "options": [
+            "<u>au</u>tumn",
+            "<u>au</u>thor",
+            "d<u>au</u>ghter",
+            "l<u>au</u>gh"
+        ],
+        "answer": "l<u>au</u>gh",
+        "exp": {
+            "translations": [
+                "A. <u>au</u>tumn /ˈɔːtəm/ (n): mùa thu — âm gạch chân phát âm là /ɔː/",
+                "B. <u>au</u>thor /ˈɔːθər/ (n): tác giả — âm gạch chân phát âm là /ɔː/",
+                "C. d<u>au</u>ghter /ˈdɔːtər/ (n): con gái — âm gạch chân phát âm là /ɔː/",
+                "D. l<u>au</u>gh /lɑːf/ (v): cười lớn — âm gạch chân phát âm là /ɑː/"
+            ],
+            "sentenceTrans": "Chọn từ có phần gạch chân 'au' phát âm khác với ba từ còn lại.",
+            "whyCorrect": "'Laugh' có cụm 'au' phát âm là /ɑː/ (hoặc /æ/ trong tiếng Anh-Mỹ), trong khi ba từ còn lại đều phát âm là /ɔː/.",
+            "whyWrong": "A, B và C đều có cụm 'au' đọc là âm dài /ɔː/."
+        }
+    },
+    {
+        "origNum": 17,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (How to Make a Paper Bag)",
+        "q": "<strong>How to Make a Paper Bag</strong><br>1. Take the piece <strong>(17) ______</strong> paper and fold it in half.",
+        "options": [
+            "of",
+            "for",
+            "on",
+            "at"
+        ],
+        "answer": "of",
+        "exp": {
+            "translations": [
+                "A. of: của (tạo cụm định lượng 'a/the piece of paper': một tờ giấy)",
+                "B. for: cho, vì",
+                "C. on: ở trên",
+                "D. at: tại"
+            ],
+            "sentenceTrans": "Lấy tờ giấy và gấp đôi nó lại.",
+            "whyCorrect": "Cụm từ cố định chỉ đơn vị của giấy là 'a/the piece of paper' -> chọn 'of'.",
+            "whyWrong": "'For', 'on' và 'at' không dùng sau 'piece' để chỉ vật liệu."
+        }
+    },
+    {
+        "origNum": 18,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (How to Make a Paper Bag)",
+        "q": "<strong>How to Make a Paper Bag</strong><br>2. Cut <strong>(18) ______</strong> small triangle from each corner at the bottom of the paper.",
+        "options": [
+            "x (no article)",
+            "the",
+            "an",
+            "a"
+        ],
+        "answer": "a",
+        "exp": {
+            "translations": [
+                "A. x (no article): không dùng mạo từ (sai vì 'small triangle' là danh từ đếm được số ít)",
+                "B. the: xác định (chưa được nhắc đến trước đó)",
+                "C. an: dùng trước nguyên âm (a, e, i, o, u)",
+                "D. a: một (dùng trước danh từ đếm được số ít bắt đầu bằng phụ âm /s/)"
+            ],
+            "sentenceTrans": "Cắt một hình tam giác nhỏ ở mỗi góc phía dưới của tờ giấy.",
+            "whyCorrect": "'small triangle' là danh từ đếm được số ít được nhắc đến lần đầu và bắt đầu bằng phụ âm 's' (/smɔːl/) nên dùng mạo từ 'a'.",
+            "whyWrong": "Không thể bỏ trống mạo từ; 'the' dùng cho vật đã xác định; 'an' chỉ đứng trước nguyên âm."
+        }
+    },
+    {
+        "origNum": 19,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (How to Make a Paper Bag)",
+        "q": "<strong>How to Make a Paper Bag</strong><br>3. Use glue or tape to <strong>(19) ______</strong> the sides of the bag together.",
+        "options": [
+            "fold",
+            "play",
+            "stick",
+            "cut"
+        ],
+        "answer": "stick",
+        "exp": {
+            "translations": [
+                "A. fold (v): gấp lại",
+                "B. play (v): chơi",
+                "C. stick (v): dán, dính lại với nhau",
+                "D. cut (v): cắt"
+            ],
+            "sentenceTrans": "Dùng hồ dán hoặc băng dính để dán các cạnh của túi lại với nhau.",
+            "whyCorrect": "Có từ gợi ý 'Use glue or tape' (dùng keo dán hoặc băng dính) nên hành động tương ứng phải là 'stick' (dán lại).",
+            "whyWrong": "'Fold' là gấp; 'play' là chơi; 'cut' là cắt, đều không dùng keo dán."
+        }
+    },
+    {
+        "origNum": 20,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (How to Make a Paper Bag)",
+        "q": "<strong>How to Make a Paper Bag</strong><br>4. Fold the top down a little to make it look nice. Your paper bag <strong>(20) ______</strong> ready!",
+        "options": [
+            "are",
+            "is",
+            "am",
+            "do"
+        ],
+        "answer": "is",
+        "exp": {
+            "translations": [
+                "A. are: dùng cho chủ ngữ số nhiều",
+                "B. is: dùng cho chủ ngữ số ít (Your paper bag)",
+                "C. am: chỉ dùng cho chủ ngữ 'I'",
+                "D. do: trợ động từ, không đứng trước tính từ 'ready'"
+            ],
+            "sentenceTrans": "Gấp phần trên xuống một chút để trông đẹp mắt hơn. Chiếc túi giấy của bạn đã sẵn sàng rồi!",
+            "whyCorrect": "Chủ ngữ 'Your paper bag' là danh từ số ít và theo sau là tính từ 'ready' nên động từ to be phải là 'is'.",
+            "whyWrong": "'Are' là số nhiều; 'am' đi với 'I'; 'do' không nối trực tiếp với tính từ."
+        }
+    },
+    {
+        "origNum": 21,
+        "type": "mcq",
+        "typeLabel": "Viết lại câu (Closest Meaning)",
+        "q": "<strong>This film is more interesting than the one we saw last week.</strong>",
+        "options": [
+            "This film is different from the one we saw last week.",
+            "This film and the one we saw last week are the same.",
+            "This film is as interesting as the one we saw last week.",
+            "This film isn’t as interesting as the one we saw last week."
+        ],
+        "answer": "This film is different from the one we saw last week.",
+        "exp": {
+            "translations": [
+                "A. Bộ phim này khác với bộ phim chúng tôi xem tuần trước.",
+                "B. Bộ phim này và bộ phim chúng tôi xem tuần trước giống nhau.",
+                "C. Bộ phim này thú vị bằng bộ phim chúng tôi xem tuần trước.",
+                "D. Bộ phim này không thú vị bằng bộ phim chúng tôi xem tuần trước. (ngược nghĩa với câu gốc!)"
+            ],
+            "sentenceTrans": "Bộ phim này thú vị hơn bộ phim chúng tôi xem tuần trước.",
+            "whyCorrect": "Trong đề gốc có lỗi nhỏ ở lựa chọn D (đúng ra phải viết 'The one we saw last week isn't as interesting as this film'), nên câu B, C, D đều SAI hoàn toàn về mặt logic/ngữ nghĩa. Chỉ có A ('different from': khác với) là không mâu thuẫn với câu gốc.",
+            "whyWrong": "B nói giống nhau (sai); C nói thú vị bằng nhau (sai); D đảo ngược nghĩa thành 'This film kém thú vị hơn' (sai hoàn toàn)."
+        }
+    },
+    {
+        "origNum": 22,
+        "type": "mcq",
+        "typeLabel": "Viết lại câu (Closest Meaning)",
+        "q": "<strong>She loves building dollhouses.</strong>",
+        "options": [
+            "She interested in building dollhouses.",
+            "She is keen on building dollhouses.",
+            "She likes build dollhouses.",
+            "She adore building dollhouses."
+        ],
+        "answer": "She is keen on building dollhouses.",
+        "exp": {
+            "translations": [
+                "A. Thiếu động từ 'is' trước 'interested in' (phải là She is interested in...)",
+                "B. Cô ấy rất thích xây nhà búp bê (be keen on + V-ing = love + V-ing)",
+                "C. Sai dạng động từ sau 'likes' (phải là 'building' hoặc 'to build')",
+                "D. Thiếu 's' chia động từ ngôi thứ 3 số ít (phải là 'She adores...')"
+            ],
+            "sentenceTrans": "Cô ấy thích xây nhà búp bê.",
+            "whyCorrect": "'She is keen on building dollhouses' đúng cả ngữ pháp ('be keen on + V-ing') lẫn nghĩa (tương đương 'loves + V-ing').",
+            "whyWrong": "A thiếu 'is'; C sai động từ 'build'; D chưa chia động từ 'adore' theo chủ ngữ 'She'."
+        }
+    },
+    {
+        "origNum": 23,
+        "type": "mcq",
+        "typeLabel": "Sắp xếp đoạn văn",
+        "q": "Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><em>Some people say that they do not have time to help others, so they don’t volunteer. But scientists say giving time to help others benefits us. ______.</em><br>a. Besides, volunteering can improve our health because it requires us to be active.<br>b. The benefit of volunteering is that it helps us learn to be flexible.<br>c. Third, volunteers often help needy people, so they may feel thankful for what they have.",
+        "options": [
+            "a-b-c",
+            "c-b-a",
+            "b-a-c",
+            "b-c-a"
+        ],
+        "answer": "b-a-c",
+        "exp": {
+            "translations": [
+                "A. a-b-c: Sai vì 'Besides' (Bên cạnh đó) không đứng đầu đoạn liệt kê",
+                "B. c-b-a: Sai vì 'Third' (Thứ ba) không thể đứng đầu đoạn",
+                "C. b-a-c: Đúng mạch logic (Lợi ích đầu tiên -> Besides (bên cạnh đó) -> Third (thứ ba))",
+                "D. b-c-a: Sai vì 'Third' lại đứng trước 'Besides'"
+            ],
+            "sentenceTrans": "Một số người nói họ không có thời gian để giúp đỡ người khác nên không đi tình nguyện. Nhưng các nhà khoa học nói dành thời gian giúp đỡ người khác mang lại lợi ích cho chính chúng ta.",
+            "whyCorrect": "Câu b nêu lợi ích đầu tiên ('The benefit of volunteering is...'), câu a nối tiếp bằng 'Besides,' (lợi ích thứ hai), và câu c chốt bằng 'Third,' (lợi ích thứ ba).",
+            "whyWrong": "Thứ tự liên từ không đúng ở các lựa chọn còn lại."
+        }
+    },
+    {
+        "origNum": 24,
+        "type": "mcq",
+        "typeLabel": "Kết thúc đoạn văn",
+        "q": "Choose the sentence that can end the text (in Question 23) most appropriately.",
+        "options": [
+            "Americans who volunteer 100 hours or more a year are the healthiest people in the country.",
+            "Volunteers have to be ready for changes and stay flexible when solving problems.",
+            "They often work in teams, and team members get to know each other and sometimes even become friends.",
+            "For these reasons, volunteers are generally positive and are less likely to become depressed."
+        ],
+        "answer": "For these reasons, volunteers are generally positive and are less likely to become depressed.",
+        "exp": {
+            "translations": [
+                "A. Người Mỹ tình nguyện 100 giờ trở lên mỗi năm là những người khỏe mạnh nhất cả nước.",
+                "B. Tình nguyện viên phải sẵn sàng cho sự thay đổi và linh hoạt khi giải quyết vấn đề.",
+                "C. Họ thường làm việc theo nhóm và có thể trở thành bạn bè.",
+                "D. Vì những lý do này, tình nguyện viên thường tích cực và ít có khả năng bị trầm cảm hơn."
+            ],
+            "sentenceTrans": "Chọn câu kết thúc đoạn văn Question 23 một cách phù hợp nhất.",
+            "whyCorrect": "Cụm từ tổng kết 'For these reasons,' (Vì những lý do này) khép lại trọn vẹn 3 lợi ích đã liệt kê ở trên.",
+            "whyWrong": "A, B và C chỉ là các chi tiết nhỏ bổ sung, không có tính chất câu kết luận toàn đoạn."
+        }
+    },
+    {
+        "origNum": 25,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (The drinking habit)",
+        "q": "<strong>The drinking habit</strong><br>Vietnam is one of the countries that consume the <strong>(25) ______</strong> amount of beer in the world.",
+        "options": [
+            "most high",
+            "highest",
+            "lower",
+            "most low"
+        ],
+        "answer": "highest",
+        "exp": {
+            "translations": [
+                "A. most high: sai cấu trúc so sánh nhất (tính từ ngắn 'high' không dùng 'most')",
+                "B. highest: cao nhất (cấu trúc so sánh nhất: the + adj-est)",
+                "C. lower: thấp hơn (so sánh hơn, không dùng với 'the ... in the world')",
+                "D. most low: sai cấu trúc so sánh nhất của tính từ ngắn"
+            ],
+            "sentenceTrans": "Việt Nam là một trong những quốc gia tiêu thụ lượng bia cao nhất trên thế giới.",
+            "whyCorrect": "Sau mạo từ 'the' và trong phạm vi 'in the world' cần dùng so sánh nhất của tính từ ngắn 'high' -> 'highest'.",
+            "whyWrong": "A và D sai quy tắc thêm đuôi -est; C là so sánh hơn."
+        }
+    },
+    {
+        "origNum": 26,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (The drinking habit)",
+        "q": "<strong>The drinking habit</strong><br>Vietnamese people like <strong>(26) ______</strong> out to drink at coffee shops on weekdays with their friends after work.",
+        "options": [
+            "going",
+            "go",
+            "goes",
+            "went"
+        ],
+        "answer": "going",
+        "exp": {
+            "translations": [
+                "A. going (V-ing): đi (sau động từ chỉ sở thích 'like')",
+                "B. go (V nguyên mẫu): sai sau 'like'",
+                "C. goes (V chia ngôi số ít): sai sau 'like'",
+                "D. went (quá khứ đơn): sai cấu trúc"
+            ],
+            "sentenceTrans": "Người Việt Nam thích ra ngoài uống nước tại các quán cà phê vào các ngày trong tuần cùng bạn bè sau giờ làm.",
+            "whyCorrect": "Cấu trúc 'like + V-ing' diễn tả sở thích chung -> 'going'.",
+            "whyWrong": "Không dùng V nguyên mẫu không 'to', V-s hay V quá khứ ngay sau động từ 'like'."
+        }
+    },
+    {
+        "origNum": 27,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (The drinking habit)",
+        "q": "<strong>The drinking habit</strong><br>Now, more Vietnamese people use <strong>(27) ______</strong> to go to cinemas, theaters, or coffee shops to have fun with their friends.",
+        "options": [
+            "their spare time",
+            "their free times",
+            "an leisure time",
+            "any good times"
+        ],
+        "answer": "their spare time",
+        "exp": {
+            "translations": [
+                "A. their spare time: thời gian rảnh rỗi của họ ('time' là danh từ không đếm được)",
+                "B. their free times: sai vì 'time' mang nghĩa thời gian rảnh không thêm 's'",
+                "C. an leisure time: sai vì 'leisure' bắt đầu bằng phụ âm và không đếm được",
+                "D. any good times: sai ngữ cảnh khẳng định"
+            ],
+            "sentenceTrans": "Ngày nay, ngày càng nhiều người Việt sử dụng thời gian rảnh của họ để đi xem phim, kịch hoặc ra quán cà phê vui chơi với bạn bè.",
+            "whyCorrect": "'Spare time' đồng nghĩa với 'free time' (thời gian rảnh) và là danh từ không đếm được -> 'their spare time'.",
+            "whyWrong": "B thêm 's' sai; C dùng 'an' sai; D dùng 'any' trong câu khẳng định sai."
+        }
+    },
+    {
+        "origNum": 28,
+        "type": "gap",
+        "typeLabel": "Đọc điền từ (The drinking habit)",
+        "q": "<strong>The drinking habit</strong><br>Young people are also <strong>(28) ______</strong> attending clubs and events to improve their skills, such as communication, presentation and team working skills.",
+        "options": [
+            "keen in",
+            "wanting to",
+            "participate in",
+            "excited about"
+        ],
+        "answer": "excited about",
+        "exp": {
+            "translations": [
+                "A. keen in: sai giới từ (phải là 'keen on')",
+                "B. wanting to: sau 'to' phải là V nguyên mẫu, không phải V-ing ('attending')",
+                "C. participate in: động từ thường không đứng ngay sau động từ to be 'are' mà không chia V-ing/P2",
+                "D. excited about: hào hứng, thích thú về việc gì (theo sau là V-ing)"
+            ],
+            "sentenceTrans": "Giới trẻ cũng rất hào hứng tham gia các câu lạc bộ và sự kiện để cải thiện kỹ năng giao tiếp, thuyết trình và làm việc nhóm.",
+            "whyCorrect": "Sau 'are also' và trước 'attending' (V-ing) cần tính từ + giới từ -> 'excited about + V-ing'.",
+            "whyWrong": "A sai giới từ; B sai dạng động từ theo sau; C sai ngữ pháp khi đứng sau 'are'."
+        }
+    },
+    {
+        "origNum": 29,
+        "type": "gap",
+        "typeLabel": "Điền cụm từ (Calories)",
+        "q": "<em>Four phrases/sentences have been removed from the text. Choose the best option for (29):</em><br>Calories are units of energy. They refer to <strong>(29) ______</strong> from foods and drinks, and the amount of energy you use through physical activities.",
+        "options": [
+            "fewer calories than your body",
+            "the amount of energy you get",
+            "Everyone needs different amounts of energy per day depending on age, size and activity levels.",
+            "If we eat just the number of calories our body needs each day, we will probably be healthy."
+        ],
+        "answer": "the amount of energy you get",
+        "exp": {
+            "translations": [
+                "A. ít calo hơn cơ thể bạn",
+                "B. lượng năng lượng bạn nhận được",
+                "C. Mỗi người cần lượng năng lượng khác nhau mỗi ngày tùy thuộc vào độ tuổi, vóc dáng và mức độ hoạt động.",
+                "D. Nếu chúng ta ăn vừa đủ số calo cơ thể cần mỗi ngày, chúng ta có lẽ sẽ khỏe mạnh."
+            ],
+            "sentenceTrans": "Calo là đơn vị đo năng lượng. Chúng đề cập đến lượng năng lượng bạn nhận được từ thức ăn và đồ uống, và lượng năng lượng bạn tiêu hao qua các hoạt động thể chất.",
+            "whyCorrect": "Cấu trúc song song với vế sau 'and the amount of energy you use...' nên chỗ trống (29) phải là 'the amount of energy you get'.",
+            "whyWrong": "Các cụm còn lại không khớp về cấu trúc và nghĩa với cụm 'from foods and drinks'."
+        }
+    },
+    {
+        "origNum": 30,
+        "type": "gap",
+        "typeLabel": "Điền cụm từ (Calories)",
+        "q": "<em>Choose the best option for (30):</em><br><strong>(30) ______</strong>. An athlete needs more calories than an office worker.",
+        "options": [
+            "fewer calories than your body",
+            "the amount of energy you get",
+            "Everyone needs different amounts of energy per day depending on age, size and activity levels.",
+            "If we eat just the number of calories our body needs each day, we will probably be healthy."
+        ],
+        "answer": "Everyone needs different amounts of energy per day depending on age, size and activity levels.",
+        "exp": {
+            "translations": [
+                "A. ít calo hơn cơ thể bạn",
+                "B. lượng năng lượng bạn nhận được",
+                "C. Mỗi người cần lượng năng lượng khác nhau mỗi ngày tùy thuộc vào độ tuổi, vóc dáng và mức độ hoạt động.",
+                "D. Nếu chúng ta ăn vừa đủ số calo cơ thể cần mỗi ngày, chúng ta có lẽ sẽ khỏe mạnh."
+            ],
+            "sentenceTrans": "Mỗi người cần lượng năng lượng khác nhau mỗi ngày tùy thuộc vào độ tuổi, vóc dáng và mức độ hoạt động. Một vận động viên cần nhiều calo hơn một nhân viên văn phòng.",
+            "whyCorrect": "Câu ngay sau là ví dụ so sánh nhu cầu calo giữa vận động viên và nhân viên văn phòng -> câu mở đầu đoạn (30) phải là C.",
+            "whyWrong": "A và B là cụm từ không trọn câu; D không dẫn vào ví dụ so sánh ở câu sau."
+        }
+    },
+    {
+        "origNum": 31,
+        "type": "gap",
+        "typeLabel": "Điền cụm từ (Calories)",
+        "q": "<em>Choose the best option for (31):</em><br>To stay in shape, an average adult requires at least 1,800 calories per day. <strong>(31) ______</strong>. However, eating too much can make you put on weight.",
+        "options": [
+            "fewer calories than your body",
+            "the amount of energy you get",
+            "Everyone needs different amounts of energy per day depending on age, size and activity levels.",
+            "If we eat just the number of calories our body needs each day, we will probably be healthy."
+        ],
+        "answer": "If we eat just the number of calories our body needs each day, we will probably be healthy.",
+        "exp": {
+            "translations": [
+                "A. ít calo hơn cơ thể bạn",
+                "B. lượng năng lượng bạn nhận được",
+                "C. Mỗi người cần lượng năng lượng khác nhau mỗi ngày...",
+                "D. Nếu chúng ta ăn vừa đủ số calo cơ thể cần mỗi ngày, chúng ta có lẽ sẽ khỏe mạnh."
+            ],
+            "sentenceTrans": "Nếu chúng ta ăn vừa đủ số calo cơ thể cần mỗi ngày, chúng ta có lẽ sẽ khỏe mạnh. Tuy nhiên, ăn quá nhiều có thể khiến bạn tăng cân.",
+            "whyCorrect": "Câu đối lập với vế sau 'However, eating too much can make you put on weight' là việc ăn vừa đủ calo giúp khỏe mạnh (D).",
+            "whyWrong": "A và B không phải câu hoàn chỉnh; C đã điền ở câu (30)."
+        }
+    },
+    {
+        "origNum": 32,
+        "type": "gap",
+        "typeLabel": "Điền cụm từ (Calories)",
+        "q": "<em>Choose the best option for (32):</em><br>To lose weight, eat <strong>(32) ______</strong> burns each day.",
+        "options": [
+            "fewer calories than your body",
+            "the amount of energy you get",
+            "Everyone needs different amounts of energy per day depending on age, size and activity levels.",
+            "If we eat just the number of calories our body needs each day, we will probably be healthy."
+        ],
+        "answer": "fewer calories than your body",
+        "exp": {
+            "translations": [
+                "A. ít calo hơn cơ thể bạn (đốt cháy mỗi ngày)",
+                "B. lượng năng lượng bạn nhận được",
+                "C. Mỗi người cần lượng năng lượng khác nhau mỗi ngày...",
+                "D. Nếu chúng ta ăn vừa đủ số calo cơ thể cần mỗi ngày..."
+            ],
+            "sentenceTrans": "Để giảm cân, hãy ăn ít calo hơn lượng mà cơ thể bạn đốt cháy mỗi ngày.",
+            "whyCorrect": "Đứng sau động từ 'eat' và trước động từ 'burns each day' cần tân ngữ có chủ ngữ phụ 'your body' -> 'fewer calories than your body'.",
+            "whyWrong": "B, C, D không hợp ngữ pháp khi nối với động từ 'burns'."
+        }
+    },
+    {
+        "origNum": 33,
+        "type": "sign",
+        "signKind": "sale",
+        "typeLabel": "Đọc hiểu Biển báo / Thông báo",
+        "q": "What does the notice say?",
+        "options": [
+            "People can have more apple juice at the same price.",
+            "People can have free apple juice.",
+            "There is 10% of extra apple in this juice.",
+            "The apple juice is 10% free."
+        ],
+        "answer": "People can have more apple juice at the same price.",
+        "exp": {
+            "translations": [
+                "A. Mọi người có thể có thêm nước ép táo với cùng một mức giá.",
+                "B. Mọi người có thể uống nước ép táo miễn phí (sai, chỉ miễn phí phần 10% thêm vào).",
+                "C. Có thêm 10% quả táo trong loại nước ép này (sai cách diễn đạt).",
+                "D. Nước ép táo được miễn phí 10% (diễn đạt chưa chuẩn)."
+            ],
+            "sentenceTrans": "Thông báo nói gì? (Nước ép táo: Tặng thêm 10% miễn phí)",
+            "whyCorrect": "'10% extra free' nghĩa là khách hàng được nhận thêm 10% lượng nước ép mà không phải trả thêm tiền.",
+            "whyWrong": "B nói cả hộp miễn phí (sai); C nói thêm táo (sai); D dịch sát từng chữ thiếu tự nhiên."
+        }
+    },
+    {
+        "origNum": 34,
+        "type": "sign",
+        "signKind": "road",
+        "typeLabel": "Đọc hiểu Biển báo / Thông báo",
+        "q": "What does the sign say?",
+        "options": [
+            "Enter this street with your bike.",
+            "Do not use black bike to ride on this road.",
+            "Ride your bike on the pavements.",
+            "Do not ride your bike on this road."
+        ],
+        "answer": "Do not ride your bike on this road.",
+        "exp": {
+            "translations": [
+                "A. Đi vào con phố này bằng xe đạp của bạn.",
+                "B. Không dùng xe đạp màu đen đi trên con đường này.",
+                "C. Đạp xe trên vỉa hè.",
+                "D. Không được đi xe đạp trên con đường này."
+            ],
+            "sentenceTrans": "Biển báo nói gì? (Biển tròn viền đỏ gạch chéo hình xe đạp = Cấm xe đạp)",
+            "whyCorrect": "Biển báo cấm hình tròn viền đỏ có hình chiếc xe đạp bị gạch chéo mang nghĩa cấm đi xe đạp trên đoạn đường này.",
+            "whyWrong": "A mang nghĩa ngược lại; B và C suy diễn sai nội dung biển báo giao thông."
+        }
+    },
+    {
+        "origNum": 35,
+        "type": "mcq",
+        "typeLabel": "Đọc hiểu (Community service)",
+        "q": "What is the main idea of the reading passage?",
+        "options": [
+            "Community service is boring",
+            "Schools do not support community service",
+            "Benefits of doing community service",
+            "Helping others is not important"
+        ],
+        "answer": "Benefits of doing community service",
+        "exp": {
+            "translations": [
+                "A. Phục vụ cộng đồng thật nhàm chán",
+                "B. Các trường học không ủng hộ phục vụ cộng đồng",
+                "C. Những lợi ích của việc làm phục vụ cộng đồng",
+                "D. Giúp đỡ người khác không quan trọng"
+            ],
+            "sentenceTrans": "Ý chính của đoạn văn đọc hiểu là gì?",
+            "whyCorrect": "Cả bài văn liệt kê những lợi ích của công việc tình nguyện (kết bạn, học điều mới, tận hưởng thiên nhiên, giúp khu phố tốt đẹp hơn và mọi người hạnh phúc).",
+            "whyWrong": "A, B và D đều trái ngược hoàn toàn với nội dung bài đọc."
+        }
+    },
+    {
+        "origNum": 36,
+        "type": "mcq",
+        "typeLabel": "Đọc hiểu (Community service)",
+        "q": "The word <strong>volunteer</strong> in the text is CLOSEST in meaning to ______.",
+        "options": [
+            "to help without pay",
+            "to work for money",
+            "to refuse to help",
+            "to teach others"
+        ],
+        "answer": "to help without pay",
+        "exp": {
+            "translations": [
+                "A. giúp đỡ không nhận lương",
+                "B. làm việc để kiếm tiền",
+                "C. từ chối giúp đỡ",
+                "D. dạy người khác"
+            ],
+            "sentenceTrans": "Từ 'volunteer' trong bài đọc gần nghĩa NHẤT với từ nào?",
+            "whyCorrect": "Câu đầu bài giải thích rõ: 'They do this without getting paid. Many people volunteer to help their neighbors and friends.'",
+            "whyWrong": "B trái nghĩa; C trái nghĩa; D chỉ là một ví dụ nhỏ trong bài."
+        }
+    },
+    {
+        "origNum": 37,
+        "type": "mcq",
+        "typeLabel": "Đọc hiểu (Community service)",
+        "q": "The word <strong>cleaning</strong> in the text is OPPOSITE in meaning to ______.",
+        "options": [
+            "organizing",
+            "messing up",
+            "helping",
+            "supporting"
+        ],
+        "answer": "messing up",
+        "exp": {
+            "translations": [
+                "A. organizing: sắp xếp, tổ chức",
+                "B. messing up: làm bừa bộn, làm bẩn",
+                "C. helping: giúp đỡ",
+                "D. supporting: ủng hộ"
+            ],
+            "sentenceTrans": "Từ 'cleaning' (dọn dẹp, làm sạch) trong bài đọc TRÁI nghĩa với từ nào?",
+            "whyCorrect": "Trái nghĩa với làm sạch/dọn dẹp ('cleaning') là làm bừa bộn, bày bẩn ('messing up').",
+            "whyWrong": "A, C và D đều mang nghĩa tích cực."
+        }
+    },
+    {
+        "origNum": 38,
+        "type": "mcq",
+        "typeLabel": "Đọc hiểu (Community service)",
+        "q": "What is one benefit of community service MENTIONED in the text?",
+        "options": [
+            "It helps people save money",
+            "It makes neighborhoods more modern",
+            "It brings people together and creates a sense of happiness",
+            "It is only good for old people"
+        ],
+        "answer": "It brings people together and creates a sense of happiness",
+        "exp": {
+            "translations": [
+                "A. Nó giúp mọi người tiết kiệm tiền",
+                "B. Nó làm cho các khu phố hiện đại hơn",
+                "C. Nó gắn kết mọi người lại với nhau và mang lại cảm giác hạnh phúc",
+                "D. Nó chỉ tốt cho người già"
+            ],
+            "sentenceTrans": "Một lợi ích của phục vụ cộng đồng được ĐỀ CẬP trong bài là gì?",
+            "whyCorrect": "Câu cuối bài viết rõ: 'It brings people together and helps everyone feel happy.'",
+            "whyWrong": "A, B không được đề cập; D sai vì bài nói 'good for everyone'."
+        }
+    },
+    {
+        "origNum": 39,
+        "type": "mcq",
+        "typeLabel": "Viết câu từ gợi ý",
+        "q": "Mark the letter A, B, C or D to indicate the sentence that is made from the given cues:<br><strong>train / leave / 8 o’clock / morning / every day.</strong>",
+        "options": [
+            "The train leave at 8 o’clock in morning every day.",
+            "The train leaves at 8 o’clock in the morning every day.",
+            "The train leaves at 8 o’clock on the morning every day.",
+            "The train leaves in 8 o’clock in the morning every day."
+        ],
+        "answer": "The train leaves at 8 o’clock in the morning every day.",
+        "exp": {
+            "translations": [
+                "A. Sai chia động từ ('leave' phải thêm 's' thành 'leaves') và thiếu 'the' trước 'morning'",
+                "B. Đúng hoàn toàn: 'The train leaves at 8 o’clock in the morning every day.'",
+                "C. Sai giới từ buổi trong ngày ('on the morning' phải là 'in the morning')",
+                "D. Sai giới từ trước giờ ('in 8 o’clock' phải là 'at 8 o’clock')"
+            ],
+            "sentenceTrans": "Chuyến tàu khởi hành lúc 8 giờ sáng mỗi ngày.",
+            "whyCorrect": "Chủ ngữ số ít 'The train' đi với động từ chia thêm 's' ('leaves'); trước giờ dùng 'at'; trước buổi sáng dùng 'in the morning'.",
+            "whyWrong": "A sai động từ và mạo từ; C sai 'on'; D sai 'in' trước giờ."
+        }
+    },
+    {
+        "origNum": 40,
+        "type": "mcq",
+        "typeLabel": "Viết câu từ gợi ý",
+        "q": "Mark the letter A, B, C or D to indicate the sentence that is made from the given cues:<br><strong>How / banana / you / need / make / banana cake?</strong>",
+        "options": [
+            "How much banana you need to make banana cake?",
+            "How much bananas do you need to make the banana cake?",
+            "How many bananas do you need to make a banana cake?",
+            "How many bananas you need make banana cake?"
+        ],
+        "answer": "How many bananas do you need to make a banana cake?",
+        "exp": {
+            "translations": [
+                "A. Sai vì 'banana' đếm được nên phải dùng 'How many bananas' và thiếu trợ động từ 'do'",
+                "B. Sai vì 'How much' không đi với danh từ số nhiều 'bananas'",
+                "C. Đúng hoàn toàn: 'How many bananas do you need to make a banana cake?'",
+                "D. Thiếu trợ động từ 'do' và thiếu 'to' trước 'make'"
+            ],
+            "sentenceTrans": "Bạn cần bao nhiêu quả chuối để làm một chiếc bánh chuối?",
+            "whyCorrect": "'Banana' là danh từ đếm được nên dùng 'How many + danh từ số nhiều (bananas) + do + S + need + to V?'.",
+            "whyWrong": "A và B dùng sai 'How much'; D thiếu trợ động từ 'do' và giới từ 'to'."
+        }
+    }
+];
+
+        function shuffleArray(array) {
+            let arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        let quizData = [];
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function initQuiz() {
+            quizData = shuffleArray(rawQuestions).map(item => ({
+                ...item,
+                shuffledOpts: shuffleArray(item.options)
+            }));
+
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            quizData.forEach((qData, qIndex) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `question-${qIndex}`;
+
+                const header = document.createElement('div');
+                header.className = 'card-header-badge';
+                header.innerHTML = `
+                    <div class="badge-group">
+                        <div class="question-number">Câu ${qIndex + 1} / ${quizData.length} (Gốc: Q${qData.origNum})</div>
+                        <div class="type-tag">${qData.typeLabel}</div>
+                    </div>
+                    <div class="status-badge" id="badge-${qIndex}"></div>
+                `;
+                card.appendChild(header);
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = qData.q;
+                card.appendChild(qText);
+
+                if (qData.type === 'sign' && qData.signKind === 'sale') {
+                    const box = document.createElement('div');
+                    box.className = 'sign-box';
+                    box.innerHTML = `
+                        <div class="sale-notice">
+                            <div class="label">🍎 APPLE JUICE</div>
+                            <div class="offer">10% EXTRA FREE</div>
+                        </div>
+                    `;
+                    card.appendChild(box);
+                } else if (qData.type === 'sign' && qData.signKind === 'road') {
+                    const box = document.createElement('div');
+                    box.className = 'sign-box';
+                    box.innerHTML = `<div class="road-sign">🚲</div>`;
+                    card.appendChild(box);
+                }
+
+                const optsGrid = document.createElement('div');
+                optsGrid.className = 'options-grid';
+                const prefixes = ['A', 'B', 'C', 'D'];
+
+                qData.shuffledOpts.forEach((opt, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.onclick = () => handleSelectAnswer(qIndex, opt, btn);
+                    btn.innerHTML = `<span class="option-prefix">${prefixes[optIdx]}</span><span>${opt}</span>`;
+                    optsGrid.appendChild(btn);
+                });
+                card.appendChild(optsGrid);
+
+                const expBox = document.createElement('div');
+                expBox.className = 'explanation-box';
+                expBox.id = `explanation-${qIndex}`;
+                expBox.innerHTML = `
+                    <div class="explanation-title">💡 PHẦN GIẢI THÍCH CHI TIẾT (Ms Ngoc Hai FTU)</div>
+                    <div class="exp-section">
+                        <strong>1. Phân tích từ vựng &amp; ngữ pháp 4 phương án:</strong>
+                        <ul class="exp-options-list">${qData.exp.translations.map(t => `<li>${t}</li>`).join('')}</ul>
+                    </div>
+                    <div class="exp-section"><strong>2. Dịch nghĩa toàn câu:</strong><br><em>"${qData.exp.sentenceTrans}"</em></div>
+                    <div class="exp-section"><strong>3. Tại sao chọn đáp án đúng?</strong><br>${qData.exp.whyCorrect}</div>
+                    <div class="exp-section"><strong>4. Giải thích tại sao 3 đáp án còn lại sai:</strong><br>${qData.exp.whyWrong}</div>
+                `;
+                card.appendChild(expBox);
+                container.appendChild(card);
+            });
+            updateProgress();
+        }
+
+        function handleSelectAnswer(qIndex, selectedOpt, btn) {
+            if (isSubmitted) return;
+            const card = document.getElementById(`question-${qIndex}`);
+            card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            userAnswers[qIndex] = selectedOpt;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const count = Object.keys(userAnswers).length;
+            const total = quizData.length;
+            document.getElementById('progressBar').style.width = `${(count / total) * 100}%`;
+            document.getElementById('progressText').innerText = `${count}/${total}`;
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const total = quizData.length;
+            const answered = Object.keys(userAnswers).length;
+            if (answered < total) {
+                if (!confirm(`Em mới làm ${answered}/${total} câu. Em có chắc muốn nộp bài không?`)) return;
+            }
+            isSubmitted = true;
+            let score = 0, wrongCount = 0;
+
+            quizData.forEach((qData, qIndex) => {
+                const card = document.getElementById(`question-${qIndex}`);
+                const expBox = document.getElementById(`explanation-${qIndex}`);
+                const badge = document.getElementById(`badge-${qIndex}`);
+                const userChoice = userAnswers[qIndex] || "";
+                const isCorrect = (userChoice === qData.answer);
+
+                card.querySelectorAll('.option-btn').forEach(b => {
+                    b.classList.add('locked');
+                    b.classList.remove('selected');
+                    const htmlVal = b.querySelector('span:last-child').innerHTML.trim();
+                    if (htmlVal === qData.answer) b.classList.add('correct');
+                    else if (htmlVal === userChoice && !isCorrect) b.classList.add('wrong');
+                });
+
+                if (isCorrect) {
+                    score++;
+                    badge.className = 'status-badge correct';
+                    badge.innerText = '✓ ĐÚNG';
+                    card.dataset.result = 'correct';
+                } else {
+                    wrongCount++;
+                    badge.className = 'status-badge wrong';
+                    badge.innerText = '✗ SAI';
+                    card.dataset.result = 'wrong';
+                    card.classList.add('shake-card');
+                }
+                expBox.classList.add('active');
+            });
+
+            if (score >= total * 0.7) {
+                playSound('correct');
+                confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+            } else {
+                playSound('wrong');
+            }
+
+            document.getElementById('wrongCount').innerText = wrongCount;
+            document.getElementById('filterBar').classList.add('active');
+            document.getElementById('submitContainer').style.display = 'none';
+            document.getElementById('scoreDisplay').innerText = `${score}/${total}`;
+            document.getElementById('feedbackText').innerText =
+                score >= total * 0.8 ? "Xuất sắc! Em làm bài rất chắc tay!" :
+                score >= total * 0.5 ? "Khá tốt! Hãy xem lại những câu sai để rút kinh nghiệm nhé!" :
+                "Cố gắng thêm nhé! Đọc kỹ phần giải thích bên dưới để nắm chắc bài!";
+            document.getElementById('scoreModal').classList.add('active');
+        });
+
+        function reviewWrongAnswers() {
+            document.getElementById('scoreModal').classList.remove('active');
+            filterQuestionsResult('wrong');
+        }
+        function reviewAllAnswers() {
+            document.getElementById('scoreModal').classList.remove('active');
+            filterQuestionsResult('all');
+        }
+        function filterQuestionsResult(type) {
+            const cards = document.querySelectorAll('.question-card');
+            document.getElementById('btnFilterWrong').classList.toggle('active', type === 'wrong');
+            document.getElementById('btnFilterAll').classList.toggle('active', type === 'all');
+            let visible = 0;
+            cards.forEach(c => {
+                const show = (type === 'all') || (c.dataset.result === 'wrong');
+                c.classList.toggle('hidden', !show);
+                if (show) visible++;
+            });
+            document.getElementById('totalVisibleCount').innerText = visible;
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
